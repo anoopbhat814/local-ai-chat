@@ -9,7 +9,6 @@ export const ENV = {
   AUTH_STATE_PATH: process.env.AUTH_STATE_PATH || path.join(process.cwd(), 'auth_state.json'),
   
   // DeepSeek specific configs
-  DEEPSEEK_DOCKER_BRIDGE_URL: process.env.DEEPSEEK_DOCKER_BRIDGE_URL || 'http://127.0.0.1:8000/v1',
   DEEPSEEK_STEALTH_CONCURRENCY: parseInt(process.env.DEEPSEEK_STEALTH_CONCURRENCY || '2', 10),
   DEEPSEEK_HEADLESS: process.env.DEEPSEEK_HEADLESS !== 'false', // Defaults to true, set to false for headed mode
   

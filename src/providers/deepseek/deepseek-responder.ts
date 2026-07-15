@@ -1,7 +1,6 @@
 import { BaseResponder } from '../base/base-responder';
 import { ChatCompletionRequest, ChatCompletionResponse, ChatCompletionChunk } from '../../core/domain/chat.domain';
 import { SystemCollapseError } from '../../core/domain/errors';
-import { Layer1API } from './layers/layer1-api';
 import { Layer2Stealth } from './layers/layer2-stealth';
 import { Layer3CDP } from './layers/layer3-cdp';
 
@@ -18,19 +17,6 @@ export class DeepseekResponder extends BaseResponder {
     signal?: AbortSignal
   ): Promise<ChatCompletionResponse> {
     console.log(`[DeepSeek Responder] Received request for model: ${request.model}`);
-
-    if (signal?.aborted) {
-      throw new Error('Task aborted');
-    }
-
-    // ----------------------------------------------------
-    // LAYER 1: Zero-UI Network / API Proxy
-    // ----------------------------------------------------
-    try {
-      return await Layer1API.execute(request, onChunk, signal);
-    } catch (err: any) {
-      console.warn(`[DeepSeek Responder] Layer 1 failed: ${err.message}. Dropping to Layer 2...`);
-    }
 
     if (signal?.aborted) {
       throw new Error('Task aborted');

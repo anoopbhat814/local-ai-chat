@@ -33,7 +33,7 @@ export class ChatController {
     }
 
     // Append system instructions to force XML tool calling
-    const xmlInstruction = "\n\nCRITICAL: You are running in a custom environment. You MUST use XML tags (e.g. <tool_name><param1>...</param1></tool_name>) to call all tools. Do not use native tool calling. Every assistant response must call at least one tool using XML tags. When completing the task, call <attempt_completion><result>...</result></attempt_completion>. To ask a question, call <ask_followup_question><question>...</question></ask_followup_question>.";
+    const xmlInstruction = "\n\nCRITICAL: You are running in a custom environment. You MUST use XML tags to call all tools. Do NOT use native/function tool calling. Use the format: <tool_name><param1>value</param1><param2>value</param2></tool_name>. You may also use self-closing format: <tool_name param1=\"value\" />. Examples: <read_file><path>src/index.ts</path></read_file>, <execute_command><command>npm test</command></execute_command>, <write_to_file><path>file.ts</path><content>code here</content></write_to_file>. To complete, use <attempt_completion><result>summary</result></attempt_completion>. To ask a question, use <ask_followup_question><question>your question</question></ask_followup_question>. EVERY response MUST include at least one XML tool call.";
     const systemMsg = body.messages.find(m => m.role === 'system');
     if (systemMsg) {
       systemMsg.content += xmlInstruction;
@@ -158,8 +158,8 @@ export class ChatController {
     }
 
     // Append system instructions to force XML tool calling
-    const xmlInstruction = "\n\nCRITICAL: You are running in a custom environment. You MUST use XML tags (e.g. <tool_name><param1>...</param1></tool_name>) to call all tools. Do not use native tool calling. Every assistant response must call at least one tool using XML tags. When completing the task, call <attempt_completion><result>...</result></attempt_completion>. To ask a question, call <ask_followup_question><question>...</question></ask_followup_question>.";
-    const systemMsg = body.messages.find(m => m.role === 'system');
+    const xmlInstruction = "\n\nCRITICAL: You are running in a custom environment. You MUST use XML tags to call all tools. Do NOT use native/function tool calling. Use the format: <tool_name><param1>value</param1><param2>value</param2></tool_name>. You may also use self-closing format: <tool_name param1=\"value\" />. Examples: <read_file><path>src/index.ts</path></read_file>, <execute_command><command>npm test</command></execute_command>, <write_to_file><path>file.ts</path><content>code here</content></write_to_file>. To complete, use <attempt_completion><result>summary</result></attempt_completion>. To ask a question, use <ask_followup_question><question>your question</question></ask_followup_question>. EVERY response MUST include at least one XML tool call.";
+    const systemMsg = body.messages.find((m: any) => m.role === 'system');
     if (systemMsg) {
       systemMsg.content += xmlInstruction;
     } else {
